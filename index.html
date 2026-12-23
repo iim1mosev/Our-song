@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Year</title>
+<meta name="theme-color" content="#3a040c">
+<meta property="og:title" content="New Year">
+<meta property="og:description" content="A little something waiting for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://memories-newyear2027.surge.sh/">
+<meta property="og:image" content="https://memories-newyear2027.surge.sh/og-image.png">
+<meta property="og:image:secure_url" content="https://memories-newyear2027.surge.sh/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A burgundy velvet gift box with a cream bow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Year">
+<meta name="twitter:description" content="A little something waiting for you.">
+<meta name="twitter:image" content="https://memories-newyear2027.surge.sh/og-image.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/greatvibes-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=48">
+</head>
+<body>
+<canvas id="snowfall" aria-hidden="true"></canvas>
+
+<!-- sealed until midnight -->
+<div id="lock" class="lock">
+  
+  <div class="lock-inner">
+    <p class="lock-year">2027</p>
+    <p class="eyebrow">New Year</p>
+    <h1 class="script">Countdown</h1>
+    <div class="clock" id="clock" role="timer" aria-live="off">
+      <div class="unit"><b id="cd-d">00</b><i>days</i></div>
+      <span class="colon">:</span>
+      <div class="unit"><b id="cd-h">00</b><i>hours</i></div>
+      <span class="colon">:</span>
+      <div class="unit"><b id="cd-m">00</b><i>minutes</i></div>
+      <span class="colon">:</span>
+      <div class="unit"><b id="cd-s">00</b><i>seconds</i></div>
+    </div>
+    <p class="wait">Come back on the night of December 31, at 12.</p>
+  </div>
+  <div class="snow" aria-hidden="true"></div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+  <div id="ny"><span class="l1">Happy</span><span class="l2">New Year</span></div>
+
+<main id="site" hidden>
+
+  <section class="screen gate" id="gate">
+    <div class="snow" aria-hidden="true"></div>
+    <p class="script small">For you</p>
+    <div class="envwrap" id="envwrap">
+      <img class="envelope-static" src="assets/envelope.png?v=26" alt="" width="877" height="625" decoding="async">
+    </div>
+    <button class="openword" id="envbtn" type="button">Open</button>
+  </section>
+
+  <section class="screen card-screen" id="card">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="day" id="day">
+      <article class="letter2">
+        <p class="l2-date"><b>1</b><span>January 2027</span></p>
+        <div class="l2-msg" id="msg" dir="rtl" lang="ar"></div>
+        <p class="l2-sign">my love</p>
+        <button class="seal" id="seal" type="button" aria-label="اضغطي مطوّلًا">&#9829;</button>
+        <p class="l2-hint" id="sealhint" dir="rtl">خلي إيدك على القلب</p>
+        <p class="l2-secret" id="secret" dir="rtl" aria-live="polite"></p>
+      </article>
+      <button class="leaf" id="leaf" type="button">
+        <span class="leaf-month">December 2026</span>
+        <span class="leaf-num">31</span>
+        <span class="leaf-ar" dir="rtl">آخر ورقة في السنة.. اقطعيها</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="screen song" id="song">
+    <div class="snow" aria-hidden="true"></div>
+    <p class="songlabel">My favorite song</p>
+    <div class="player">
+      <div class="pl-art"><img src="assets/room.jpg" alt="" width="520" height="520"></div>
+      <div class="pl-body">
+        <p class="pl-title" id="songtitle">Our song</p>
+        <p class="pl-artist">For you</p>
+        <div class="pl-seek">
+          <span class="pl-time" id="tcur">0:00</span>
+          <div class="seekwrap">
+            <div class="seekbar"><div class="seekfill" id="seekfill"></div></div>
+            <div class="seekknob" id="seekknob"></div>
+            <input class="seekinput" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          </div>
+          <span class="pl-time" id="tdur">0:00</span>
+        </div>
+        <div class="pl-row">
+          <div class="transport">
+            <button class="tbtn" id="rew" type="button" aria-label="Back 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 4 12l7 6z" fill="currentColor"/><path d="M20 6l-7 6 7 6z" fill="currentColor"/></svg>
+            </button>
+            <button class="tbtn play" id="play" type="button" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            </button>
+            <button class="tbtn" id="fwd" type="button" aria-label="Forward 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l7 6-7 6z" fill="currentColor"/><path d="M4 6l7 6-7 6z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <button class="mutebtn" id="mutebtn" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M18.8 6.2a8.2 8.2 0 0 1 0 11.6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen photos" id="photos">
+    <div class="snow" aria-hidden="true"></div>
+    <p class="script small photos-head">Memories of the Year</p>
+    <div class="carousel" id="carousel">
+      <div class="track" id="track"></div>
+    </div>
+    <div class="closing" id="closing">
+      <p class="close-warm">Made with love for you</p>
+      <p class="close-year">Welcome 2027</p>
+      <p class="close-wish">I hope it's a happy year for you</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="content.js"></script>
+<script src="app.js?v=48"></script>
+</body>
+</html>
